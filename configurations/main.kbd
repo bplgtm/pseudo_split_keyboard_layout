@@ -6,7 +6,7 @@
   fasttypingstate XX
 )
 
-;; 2. THE CORE 'TYPE' TEMPLATE
+;; THE CORE 'TYPE' TEMPLATE
 ;; This template wraps a keypress/action. When a key is pressed, it first attempts
 ;; to hold the fasttypingstate for 55ms, signaling that fast typing is occurring.
 (deftemplate type (action)
@@ -20,7 +20,7 @@
   )
 )
 
-;; 3. THE HOME ROW MOD TEMPLATE (Optional, but good for consistency)
+;; THE HOME ROW MOD TEMPLATE (Optional, but good for consistency)
 ;; This combines the tap-hold logic with the new 'type' template.
 (deftemplate homerowmod (timeouttap timeouthold keytap keyhold)
   (switch
@@ -54,16 +54,16 @@
 
 (deflayer base_layer
 ;; ╔═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════════╗
-     XX      tab     @B      @L      @D      @W      @Z      XX      @J      @Y      @O      @U      @Dot         del 
+     XX      tab     @B      @L      @D      @W      @Z      XX      @J      @F      @O      @U      @Dot          del 
 ;; ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║           ║ 
 ;; ╠═══════╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══════╣
-     esc         @N      @R      @T      @C      @G      XX      XX      @K      @H      @A      @E      @I       @off
+     esc         @N      @R      @T      @C      @G      XX      XX      @Y      @H      @A      @E      @I       @off
 ;; ║           ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║
 ;; ╠═══════════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═══════╣
-     @Ms           @X      @Q      @M      @P      @V      XX      XX      @Ap     @F      @Cma    @Sc     @Sl   
+     XX            @X      @Q      @M      @P      @V      XX      XX      @Ap     @K      @Cma    @Sc     @Sl    
 ;; ║             ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║
 ;; ╠═════════════╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═════════════╣
-     XX                XX      XX      bspc    @S       XX      XX      spc     spc     XX      XX                   XX
+     XX                XX      XX      bspc    @S       XX      XX     spc     S--     XX      XX                   XX
 ;; ║                 ║               ║       ║       ║       ║       ║       ║       ║       ║       ║                 ║
 ;; ╠═════════════════╬═══════╬═══════╬═══════╩═══════╩═══════╩═══════╩═══════╬═══════╬═══════╬═══════╩═════════════════╝
      XX                _       XX                      ret                     XX      XX
@@ -74,16 +74,16 @@
 
 (deflayer symbol_layer
 ;; ╔═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════════╗
-     XX      @stdb   `       S-,     S-.     -       S-\     XX      S-6     S-[     S-]     S-4     ,               _
+     XX      _       `       S-,     S-.     -       S-\     XX      S-6     S-[     S-]     S-4     .               _
 ;; ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║           ║ 
 ;; ╠═══════╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══════╣
      _           S-1     S-8     /       =       S-7     XX      XX      S-3     S-9     S-0     ;       S-'         _
 ;; ║           ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║
 ;; ╠═══════════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═══════╣
-     _             S-`     S-=     [       ]       S-5     XX      XX      S-2     S-;     \       ;       .
+     _             S-`     S-=     [       ]       S-5     XX      XX      S-2     S-;     ,       ;       \
 ;; ║             ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║
 ;; ╠═════════════╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═════════════╣
-     XX                XX      XX      _       _       _       XX      _       _       _       XX                   XX
+     XX                XX      XX      _       @stdb   _       XX      _       _       XX      XX                   XX
 ;; ║                 ║               ║       ║       ║       ║       ║       ║       ║       ║       ║                 ║
 ;; ╠═════════════════╬═══════╬═══════╬═══════╩═══════╩═══════╩═══════╩═══════╬═══════╬═══════╬═══════╩═════════════════╝
      XX                _       XX                      _                       XX      XX
@@ -93,16 +93,16 @@
 
 (deflayer number_layer
 ;; ╔═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════════╗
-     XX      _       /       9       8       7       S-8     XX      XX      XX      XX      XX      ,               _
+     XX      _       /       9       8       7       S-8     XX      XX      XX      XX      XX      .               _
 ;; ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║           ║ 
 ;; ╠═══════╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══════╣
      _           -       3       2       1       S-=     XX      XX      XX      XX       XX      rctl   ralt        _
 ;; ║           ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║
 ;; ╠═══════════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═══════╣
-     _             x       6       5       4       S-5     XX      XX      XX      XX      .       XX               XX
+     _             x       6       5       4       S-5     XX      XX      XX      XX      ,       XX               XX
 ;; ║             ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║
 ;; ╠═════════════╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═════════════╣
-     XX                XX      XX      _       0       _       XX      _       _       _       XX                   XX
+     XX                XX      XX      _       0       _       XX      _       _       XX      XX                   XX
 ;; ║                 ║               ║       ║       ║       ║       ║       ║       ║       ║       ║                 ║
 ;; ╠═════════════════╬═══════╬═══════╬═══════╩═══════╩═══════╩═══════╩═══════╬═══════╬═══════╬═══════╩═════════════════╝
      XX                _       XX                      _                       XX      XX
@@ -121,7 +121,7 @@
      _             lmet    lmet    XX      XX      XX       XX      XX     pgdn    ins     XX      mrgt             XX
 ;; ║             ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║
 ;; ╠═════════════╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═════════════╣
-     XX                XX      XX      _       _       _       XX      _       _       _       XX                   XX
+     XX                XX      XX      _       _       _       XX      _       _       XX      XX                   XX
 ;; ║                 ║               ║       ║       ║       ║       ║       ║       ║       ║       ║                 ║
 ;; ╠═════════════════╬═══════╬═══════╬═══════╩═══════╩═══════╩═══════╩═══════╬═══════╬═══════╬═══════╩═════════════════╝
      XX                _       XX                      _                       XX      XX
@@ -131,16 +131,16 @@
 
 (deflayer mouse_layer
 ;; ╔═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════════╗
-     XX      _       XX      XX      XX      XX      XX       XX     XX      @mwl    @ma↑    @mwr    XX              _
+     XX      _       XX      XX      XX      XX      XX       XX     XX      @mwl    @ms↑    @mwr    XX              _
 ;; ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║           ║ 
 ;; ╠═══════╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══════╣
-     _           XX      XX      XX      XX      XX     XX       XX      @mwu    @ma←    @ma↓    @ma→    mrgt        _
+     _           XX      @fast   @slow   XX      XX      XX      XX      @mwu    @ms←    @ms↓    @ms→    mrgt        _
 ;; ║           ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║
 ;; ╠═══════════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═╦═════╩═══════╣
      _             XX      XX      XX      XX      XX      XX      XX      @mwd    XX      XX      XX              @sm
 ;; ║             ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║       ║
 ;; ╠═════════════╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═══╦═══╩═════════════╣
-     XX                XX      XX      _       _       _       XX      _       mlft    _       XX                   XX
+     XX                XX      XX      _       XX      _       XX      mlft    mmid    XX      XX                   XX
 ;; ║                 ║               ║       ║       ║       ║       ║       ║       ║       ║       ║                 ║
 ;; ╠═════════════════╬═══════╬═══════╬═══════╩═══════╩═══════╩═══════╩═══════╬═══════╬═══════╬═══════╩═════════════════╝
      XX                _       XX                      _                       XX      XX
@@ -188,14 +188,13 @@
   Sc (t! homerowmod 200 220 ; rmet)
 
   P (t! homerowmod 200 220 p lctl)
-  F (t! homerowmod 200 220 f rctl)
+  K (t! homerowmod 200 220 k rctl)
 
-  B (t! type b) L (t! type l)  D (t! type d) W (t! type w) Z (t! type z) J (t! type j) Y (t! type y) O (t! type o) U (t! type u) Cma (t! type @ccma)
-  G (t! type g) K (t! type k)
+  S (t! homerowmod 200 250 s (layer-toggle mouse_layer))
+
+  B (t! type b) L (t! type l)  D (t! type d) W (t! type w) Z (t! type z) J (t! type j) F (t! type f) O (t! type o) U (t! type u) Cma (t! type @ccma)
+  G (t! type g) Y (t! type y)
   X (t! type x) M (t! type m) V (t! type v) Ap (t! type ') Sl (t! type @csl) Dot (t! type @cdot)
-  S (t! type s)
-
-  Ms (layer-toggle mouse_layer)
 
   stdb (macro s t d S-; S-;)
 
@@ -226,28 +225,19 @@
   ;; between mouse actions. The second number is the distance traveled per interval
   ;; in pixels.
 
-  ms↑ (movemouse-up 1 1)
-  ms← (movemouse-left 1 1)
-  ms↓ (movemouse-down 1 1)
-  ms→ (movemouse-right 1 1)
-
-  ;; Mouse movement actions with linear acceleration. The first number is the
-  ;; interval in milliseconds between mouse actions. The second number is the time
-  ;; in milliseconds for the distance to linearly ramp up from the minimum distance
-  ;; to the maximum distance. The third number is the minimum distance traveled
-  ;; per interval in pixels. The fourth number is the maximum distance traveled
-  ;; per interval in pixels.
-
-  ma↑ (movemouse-accel-up 1 1000 1 5)
-  ma← (movemouse-accel-left 1 1000 1 5)
-  ma↓ (movemouse-accel-down 1 1000 1 5)
-  ma→ (movemouse-accel-right 1 1000 1 5)
+  ms↑ (movemouse-up 5 4)
+  ms← (movemouse-left 5 4)
+  ms↓ (movemouse-down 5 4)
+  ms→ (movemouse-right 5 4)
 
   ;; setmouse places the cursor at a specific pixel x-y position.
-  sm (setmouse 960 540)
+  sm (setmouse 32228 32228)
+
+  fast (movemouse-speed 200)
+  slow (movemouse-speed 50)
 )
 
 (defalias
-  off (tap-hold 200 500 ; (layer-switch passthrough_layer))
+  off (tap-hold 200 500 → (layer-switch passthrough_layer))
   on (tap-hold 200 300 \ (layer-switch base_layer))
 )
